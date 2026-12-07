@@ -1,0 +1,19 @@
+# Data preparation, query rewriting, BM25, evaluation, and tests
+openai>=1.30.0
+pyyaml>=6.0
+tqdm>=4.66.0
+rank-bm25>=0.2.2
+numpy>=1.24.0
+tiktoken>=0.7.0
+pytest>=7.4.0
+filelock>=3.12
+
+# BGE dense retrieval with a FAISS CPU index
+torch>=2.1.0
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+transformers>=4.41.0
+accelerate>=0.30.0
+
+# Local generation for the full Linux/CUDA experiment
+vllm==0.34.0 ; sys_platform == "linux"

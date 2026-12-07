@@ -1,0 +1,32 @@
+# Secrets & local credentials (NEVER commit!)
+private.py
+.env
+.env.*
+*.key
+
+# Python environments & caches
+.venv
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Large raw datasets & binary vector indexes
+data/raw/
+data/processed/
+indexes/
+*.faiss
+*.npy
+*.pkl
+
+# Local experiment outputs
+/results/
+*.log
+
+# OS & editor artifacts
+.DS_Store
+.vscode/
+.idea/

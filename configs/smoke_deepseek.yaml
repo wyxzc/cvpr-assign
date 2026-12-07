@@ -1,0 +1,33 @@
+# Local smoke-test configuration using DeepSeek API + CPU BM25 on `smoke_govt` (14 turns)
+run_name: smoke_bm25_current_deepseek
+output_dir: results/runs/smoke_bm25_current_deepseek
+limit: 6  # Fast & ultra-low token smoke verification (set to 0 for all 14 smoke turns)
+
+data:
+  conversations: data/processed/smoke_govt/conversations.jsonl
+  qrels: data/processed/smoke_govt/qrels.json
+  qrels_doc: data/processed/smoke_govt/qrels_doc.json
+  corpus_path: data/processed/smoke_govt/corpus_passages.jsonl
+
+query_builder:
+  method: current_turn
+
+retriever:
+  type: bm25
+  index_dir: indexes/bm25_smoke_govt
+  top_k: 5
+
+generator:
+  provider: deepseek
+  model: deepseek-chat
+  temperature: 0.0
+  max_tokens: 256
+  max_passages: 5
+  max_history_messages: 6
+  resume: true
+
+evaluator:
+  use_judge: true
+  judge_provider: deepseek
+  judge_model: deepseek-chat
+  judge_cache: results/cache/llm_judge_cache.json
