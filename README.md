@@ -1,6 +1,6 @@
 # 多轮对话检索增强生成（MTRAG）研究项目框架
 
-基于 **IBM `mt-rag-benchmark`**（4 领域：ClapNQ / Cloud / FiQA / Govt，共 110 组多轮对话、842 轮任务）构建的**低耦合、全链路可评测**多轮对话 RAG 基础底座。
+基于 **IBM `mt-rag-benchmark`**（4 领域：ClapNQ / Cloud / FiQA / Govt，共 110 组多轮对话、842 轮任务）构建的多轮对话 RAG 基础底座。
 
 ---
 
@@ -101,7 +101,7 @@ bash scripts/run_smoke_deepseek.sh
 
 ## 3. 详细文档导航
 
-- [项目笔记](docs/NOTES.md)：数据文件、模块流程与评测指标等的详细介绍。
+- [项目笔记](docs/NOTES.md)：数据、模块、指标等的详细介绍。
 - [团队指南](docs/TEAM_GUIDE.md)：后续协作请参考。
 - [全量实验指南](docs/EXPERIMENTS.md)：基础全量实验的过程。
 
@@ -109,5 +109,5 @@ bash scripts/run_smoke_deepseek.sh
 
 ## 4. 安全与协作提醒
 
-* `private.py` 已列入 `.gitignore`，**切勿强制提交 API Key 到 Git 仓库**；
+* `private.py` 已列入 `.gitignore`，**切勿提交 API Key 到 Git 仓库**；
 * `data/raw/`、`data/processed/`、`indexes/` 体积较大，默认不纳入 Git 版本控制，按 `docs/TEAM_GUIDE.md` 一行命令即可重建完全一致的冻结数据。
