@@ -5,12 +5,12 @@ Usage:
     python -m src.run_pipeline --config configs/smoke_deepseek.yaml
 
     # Plug in Member B's queries_*.jsonl and evaluate through Captain's retriever + generator + evaluator
-    python -m src.run_pipeline --config configs/full_qwen7b_bge_large.yaml \
+    python -m src.run_pipeline --config configs/full_qwen3_8b_bge_large.yaml \
         --run-name ablation_dir1_memberB \
         --queries-override results/member_b/queries_ours.jsonl
 
     # Plug in Member C's retrieved_*.jsonl and evaluate through Captain's generator + evaluator
-    python -m src.run_pipeline --config configs/full_qwen7b_bge_large.yaml \
+    python -m src.run_pipeline --config configs/full_qwen3_8b_bge_large.yaml \
         --run-name ablation_dir2_memberC \
         --retrieved-override results/member_c/retrieved_hybrid_rerank.jsonl
 """
@@ -137,6 +137,8 @@ def main() -> None:
         ]
         if gen_cfg.get("model"):
             gen_args += ["--model", gen_cfg["model"]]
+        if gen_cfg.get("disable_thinking"):
+            gen_args.append("--disable-thinking")
         if gen_cfg.get("base_url"):
             gen_args += ["--base-url", gen_cfg["base_url"]]
         if gen_cfg.get("max_total_context_chars"):

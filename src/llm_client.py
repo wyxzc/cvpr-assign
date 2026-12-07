@@ -28,7 +28,7 @@ PROVIDER_PRESETS: Dict[str, Dict[str, str]] = {
         "base_url": "http://localhost:8000/v1",
         "env_var": "VLLM_API_KEY",
         "private_attr": "VLLM_API_KEY",
-        "default_model": "Qwen/Qwen2.5-7B-Instruct",
+        "default_model": "qwen3-8b",
     },
     "openai": {
         "base_url": "https://api.openai.com/v1",

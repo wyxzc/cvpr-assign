@@ -8,12 +8,12 @@ Usage:
         --provider deepseek --model deepseek-chat \
         --output results/smoke/answers_smoke_deepseek.jsonl
 
-    # Full experiment using local vLLM Open-Weight model (e.g., Qwen2.5-7B-Instruct)
+    # Full experiment using local vLLM Open-Weight model (e.g., Qwen3-8B)
     python -m src.generator.run_generate \
         --conversations data/processed/all/conversations.jsonl \
-        --retrieved results/full/retrieved_bge_large_current.jsonl \
-        --provider vllm --base-url http://localhost:8000/v1 --model Qwen/Qwen2.5-7B-Instruct \
-        --output results/full/answers_baseline_qwen7b.jsonl --resume
+        --retrieved results/full/retrieved_bge_large_current_top5.jsonl \
+        --provider vllm --base-url http://localhost:8000/v1 --model qwen3-8b \
+        --disable-thinking --output results/full/answers_baseline_qwen3-8b.jsonl --resume
 """
 
 from __future__ import annotations

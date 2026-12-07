@@ -129,3 +129,49 @@ def test_judge_json_parser_and_markdown_table() -> None:
 
     md = format_markdown([{"run_name": "base", "num_tasks": 10, "recall@5": 0.5}])
     assert "| base | 10 |" in md
+
+
+def test_run_pipeline_passes_disable_thinking(tmp_path: Path, monkeypatch) -> None:
+    import sys
+
+    from src import run_pipeline
+
+    cfg_path = tmp_path / "cfg.yaml"
+    out_dir = tmp_path / "out"
+    cfg_path.write_text(
+        "\n".join(
+            [
+                "run_name: test_qwen3",
+                f"output_dir: {out_dir}",
+                "data:",
+                "  conversations: conv.jsonl",
+                "  qrels: qrels.json",
+                "generator:",
+                "  provider: vllm",
+                "  model: qwen3-8b",
+                "  disable_thinking: true",
+                "evaluator:",
+                "  use_judge: false",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    calls = []
+
+    def fake_run_module(module: str, cli_args: list[str]) -> None:
+        calls.append((module, cli_args))
+
+    monkeypatch.setattr(run_pipeline, "_run_module", fake_run_module)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["run_pipeline", "--config", str(cfg_path), "--retrieved-override", "ret.jsonl"],
+    )
+
+    run_pipeline.main()
+
+    gen_calls = [args for mod, args in calls if mod == "src.generator.run_generate"]
+    assert len(gen_calls) == 1
+    assert "--disable-thinking" in gen_calls[0]
+    assert "--model" in gen_calls[0] and "qwen3-8b" in gen_calls[0]

@@ -2,7 +2,10 @@
 name = "mtrag-project"
 version = "0.1.0"
 description = "Modular Multi-Turn Conversational RAG research framework based on IBM MTRAG"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
+
+[tool.uv]
+managed = false
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

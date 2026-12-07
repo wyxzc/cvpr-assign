@@ -1,7 +1,7 @@
 # Official Captain Full Baseline (4 domains, 842 turns)
-# Run on GPU server with local vLLM (Qwen2.5-7B-Instruct) + BGE-large-en-v1.5 + FAISS
-run_name: baseline_qwen7b_bge_large_full
-output_dir: results/runs/baseline_qwen7b_bge_large_full
+# Run on GPU server with local vLLM (Qwen3-8B, thinking disabled) + BGE-large-en-v1.5 + FAISS
+run_name: baseline_bge_qwen3-8b
+output_dir: results/runs/baseline_bge_qwen3-8b
 limit: 0  # Full 842 tasks across clapnq, cloud, fiqa, govt
 
 data:
@@ -23,7 +23,8 @@ retriever:
 generator:
   provider: vllm
   base_url: http://localhost:8000/v1
-  model: Qwen/Qwen2.5-7B-Instruct
+  model: qwen3-8b
+  disable_thinking: true
   temperature: 0.0
   max_tokens: 512
   max_passages: 5
@@ -33,5 +34,5 @@ generator:
 evaluator:
   use_judge: true
   judge_provider: deepseek
-  judge_model: deepseek-chat
+  judge_model: deepseek-flash
   judge_cache: results/cache/llm_judge_cache.json

@@ -21,7 +21,7 @@
 │       └── smoke_govt/              # 冒烟测试子集
 ├── configs/
 │   ├── smoke_deepseek.yaml          # BM25 + DeepSeek
-│   └── full_qwen7b_bge_large.yaml   # BGE + Qwen2.5-7B
+│   └── full_qwen3_8b_bge_large.yaml # BGE + Qwen3-8B
 ├── src/
 │   ├── run_pipeline.py              # 按配置运行实验
 │   ├── schemas.py                   # JSONL 格式定义与校验
