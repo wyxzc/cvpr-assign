@@ -1,0 +1,23 @@
+{
+  "method": "llm4cs_rar_sc",
+  "num_tasks": 842,
+  "total_samples": 4210,
+  "sample_parse_ok_rate": 0.9971,
+  "nonempty_response_rate": 0.9971,
+  "mean_query_latency_ms": 3604.35,
+  "mean_dense_latency_ms": 70.32,
+  "mean_dense_plus_rerank_latency_ms": 175.6,
+  "mean_prompt_tokens": 740.6,
+  "mean_completion_tokens": 640.4,
+  "config": {
+    "n_samples": 5,
+    "temperature": 0.7,
+    "aggregation": "sc",
+    "response_weight": 0.5,
+    "response_as_query": false,
+    "coarse_k": 30,
+    "top_k": 5,
+    "max_history_messages": 6,
+    "skip_turn1": false
+  }
+}

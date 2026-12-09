@@ -1,0 +1,20 @@
+{
+  "method": "chiq_ad",
+  "num_tasks": 842,
+  "num_multi_turn": 732,
+  "enhance_json_parse_ok_rate": 0.9986,
+  "topic_switch_rate": 0.0587,
+  "topic_switch_count": 43,
+  "mean_query_latency_ms": 1789.3,
+  "mean_dense_latency_ms": 47.82,
+  "mean_dense_plus_rerank_latency_ms": 152.82,
+  "mean_prompt_tokens": 872.8,
+  "mean_completion_tokens": 77.3,
+  "config": {
+    "temperature": 0.0,
+    "max_history_messages": 6,
+    "skip_turn1": true,
+    "coarse_k": 30,
+    "top_k": 5
+  }
+}

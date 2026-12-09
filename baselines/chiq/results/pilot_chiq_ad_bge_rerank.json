@@ -1,0 +1,427 @@
+{
+  "total_multi_turn_with_qrels": 675,
+  "stagnation": {
+    "strict_passage_shift_turns": 497,
+    "strict_passage_stale_in_top1_rate": 0.1509,
+    "strict_passage_stale_in_top3_rate": 0.2334,
+    "strict_passage_stale_in_top5_rate": 0.3018,
+    "strict_passage_stale_top1_miss_rate": 0.1509,
+    "new_info_passage_turns": 655,
+    "new_info_stale_in_top1_rate": 0.1374,
+    "new_info_stale_in_top3_rate": 0.2458,
+    "new_info_stale_in_top5_rate": 0.3267,
+    "strict_doc_shift_turns": 454,
+    "strict_doc_stale_in_top1_rate": 0.152,
+    "strict_doc_stale_in_top3_rate": 0.2489,
+    "strict_doc_stale_in_top5_rate": 0.3238,
+    "strict_doc_prev_gold_in_top3_rate": 0.2048
+  },
+  "corpus_anchor_gap": {
+    "failed_top1_turns": 423,
+    "failed_top1_anchor_gap_rate_ge2_terms": 0.9835,
+    "failed_top1_entity_gap_rate_ge1_entity": 0.7423,
+    "failed_top5_turns": 242,
+    "failed_top5_anchor_gap_rate_ge2_terms": 0.9793,
+    "failed_top5_entity_gap_rate_ge1_entity": 0.7025
+  },
+  "by_domain": {
+    "clapnq": {
+      "multi_turn_qrels": 180,
+      "strict_passage_shift": 132,
+      "strict_passage_stale_top3": 26,
+      "strict_doc_shift": 132,
+      "strict_doc_stale_top3": 26,
+      "failed_top1": 91,
+      "failed_top1_anchor_gap": 84,
+      "failed_top5": 45,
+      "failed_top5_anchor_gap": 40,
+      "strict_passage_stale_top3_rate": 0.197,
+      "strict_doc_stale_top3_rate": 0.197,
+      "failed_top1_anchor_gap_rate": 0.9231,
+      "failed_top5_anchor_gap_rate": 0.8889
+    },
+    "cloud": {
+      "multi_turn_qrels": 163,
+      "strict_passage_shift": 128,
+      "strict_passage_stale_top3": 25,
+      "strict_doc_shift": 110,
+      "strict_doc_stale_top3": 37,
+      "failed_top1": 108,
+      "failed_top1_anchor_gap": 108,
+      "failed_top5": 63,
+      "failed_top5_anchor_gap": 63,
+      "strict_passage_stale_top3_rate": 0.1953,
+      "strict_doc_stale_top3_rate": 0.3364,
+      "failed_top1_anchor_gap_rate": 1.0,
+      "failed_top5_anchor_gap_rate": 1.0
+    },
+    "fiqa": {
+      "multi_turn_qrels": 156,
+      "strict_passage_shift": 122,
+      "strict_passage_stale_top3": 25,
+      "strict_doc_shift": 121,
+      "strict_doc_stale_top3": 24,
+      "failed_top1": 119,
+      "failed_top1_anchor_gap": 119,
+      "failed_top5": 72,
+      "failed_top5_anchor_gap": 72,
+      "strict_passage_stale_top3_rate": 0.2049,
+      "strict_doc_stale_top3_rate": 0.1983,
+      "failed_top1_anchor_gap_rate": 1.0,
+      "failed_top5_anchor_gap_rate": 1.0
+    },
+    "govt": {
+      "multi_turn_qrels": 176,
+      "strict_passage_shift": 115,
+      "strict_passage_stale_top3": 40,
+      "strict_doc_shift": 91,
+      "strict_doc_stale_top3": 26,
+      "failed_top1": 105,
+      "failed_top1_anchor_gap": 105,
+      "failed_top5": 62,
+      "failed_top5_anchor_gap": 62,
+      "strict_passage_stale_top3_rate": 0.3478,
+      "strict_doc_stale_top3_rate": 0.2857,
+      "failed_top1_anchor_gap_rate": 1.0,
+      "failed_top5_anchor_gap_rate": 1.0
+    }
+  },
+  "by_multi_turn_type": {
+    "Follow-up": {
+      "total": 574,
+      "strict_passage_shift": 442,
+      "stale_in_top3": 104,
+      "hit5_miss": 200
+    },
+    "Clarification": {
+      "total": 101,
+      "strict_passage_shift": 55,
+      "stale_in_top3": 12,
+      "hit5_miss": 42
+    }
+  },
+  "examples_stagnation": [
+    {
+      "task_id": "0208bf26ec357a803445290fa88a2e9e<::>6",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Clarification"
+      ],
+      "prev_query": "I'm told guinea pigs are raised for human consumption. Is that true?",
+      "curr_query": "human guinea pig",
+      "rewritten_query": "guinea pig raised for human consumption in the Andes region of Peru, Bolivia, and Colombia",
+      "stale_overlap_top3": [
+        "850931827_41868-43354-0-1485",
+        "850931827_6950-8562-0-1612",
+        "850931827_45056-45809-0-753"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>5",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Clarification"
+      ],
+      "prev_query": "As Winter and summer are tough seasons with snow and hurricane, tornadoes, what can you tell me about spring and fall?",
+      "curr_query": "Appalachian Mountains",
+      "rewritten_query": "weather in the Appalachian Mountains of North Carolina during early spring",
+      "stale_overlap_top3": [
+        "803493063_14230-14621-0-389",
+        "803493063_12688-13133-0-445"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>8",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "Speaking of North Carolina, its weather, economy, what can you tell me about its participation in the American Revolution.",
+      "curr_query": "And about North Carolina involvement in the US Civil war.",
+      "rewritten_query": "North Carolina's involvement in the US Civil War",
+      "stale_overlap_top3": [
+        "842960242_7881-8559-0-678"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>2",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "what happens to toby at the end of the office",
+      "curr_query": "any reason to end?",
+      "rewritten_query": "why did Toby Flenderson leave The Office?",
+      "stale_overlap_top3": [
+        "822159927_1897-3439-0-1542"
+      ]
+    },
+    {
+      "task_id": "6528deeee4180c1b2b770a2929482e82<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "what does indian agriculture produce include?",
+      "curr_query": "do you think indian people working in agriculture industry make money",
+      "rewritten_query": "do you think indian people working in the agriculture industry make money",
+      "stale_overlap_top3": [
+        "857081732_43737-45121-0-1384",
+        "846587463_29620-30826-0-1206"
+      ]
+    },
+    {
+      "task_id": "6a738cc02c5aa0b74319acd0e8a809dd<::>5",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "chemo and fertility,  before puberty, still?",
+      "curr_query": "any good idea to this?",
+      "rewritten_query": "what are some good ideas to address the impact of chemotherapy on fertility?",
+      "stale_overlap_top3": [
+        "836413300_10980-12270-0-1290"
+      ]
+    },
+    {
+      "task_id": "6a738cc02c5aa0b74319acd0e8a809dd<::>6",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "any good idea to this?",
+      "curr_query": "Enough for a chemo and infertility, is this a hereditary?",
+      "rewritten_query": "Can chemotherapy-induced infertility be hereditary?",
+      "stale_overlap_top3": [
+        "836413300_10980-12270-0-1290",
+        "836413300_23649-24934-0-1285"
+      ]
+    },
+    {
+      "task_id": "79f0d0539d9ec0acbf90cb3388b30c17<::>5",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "Celts",
+      "curr_query": "Talking about the Celts, what is the importance of them in history?",
+      "rewritten_query": "What is the importance of the Celts in history?",
+      "stale_overlap_top3": [
+        "852484941_3954-4163-0-207"
+      ]
+    },
+    {
+      "task_id": "91204c45fc829e328f9a3643d9dd4c2b<::>8",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "how many stones are there",
+      "curr_query": "the stones are really cool! what is it called again when the stones are together",
+      "rewritten_query": "the infinity stones are really cool! what is it called when all the stones are together",
+      "stale_overlap_top3": [
+        "850561695_640-1031-0-391",
+        "850561695_1032-1175-0-143"
+      ]
+    },
+    {
+      "task_id": "95a0893567c7519c090ecbcdd14daccd<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "Who was the enemy?",
+      "curr_query": "What is Qin Shi Huang known for?",
+      "rewritten_query": "Who was Qin Shi Huang and what is he known for?",
+      "stale_overlap_top3": [
+        "846282869_1580-2418-0-838"
+      ]
+    }
+  ],
+  "examples_anchor_gap": [
+    {
+      "task_id": "0208bf26ec357a803445290fa88a2e9e<::>6",
+      "domain": "clapnq",
+      "curr_query": "human guinea pig",
+      "rewritten_query": "guinea pig raised for human consumption in the Andes region of Peru, Bolivia, and Colombia",
+      "missing_terms_in_prev_D": [
+        "because",
+        "domestic",
+        "especially",
+        "less",
+        "modern",
+        "national",
+        "popular",
+        "procedures",
+        "research",
+        "rodents"
+      ],
+      "missing_entities_in_prev_D": [
+        "since",
+        "united states"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>9",
+      "domain": "clapnq",
+      "curr_query": "I see. What a terrible war !",
+      "rewritten_query": "What a terrible war!",
+      "missing_terms_in_prev_D": [
+        "appomattox",
+        "approximately",
+        "court",
+        "four",
+        "government",
+        "house",
+        "military",
+        "raised",
+        "slaves",
+        "throughout"
+      ],
+      "missing_entities_in_prev_D": [
+        "south"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>2",
+      "domain": "clapnq",
+      "curr_query": "any reason to end?",
+      "rewritten_query": "why did Toby Flenderson leave The Office?",
+      "missing_terms_in_prev_D": [
+        "andy",
+        "angela",
+        "choose",
+        "conference",
+        "documentary",
+        "feels",
+        "long",
+        "point",
+        "reveal",
+        "said"
+      ],
+      "missing_entities_in_prev_D": [
+        "andy",
+        "angela",
+        "scranton strangler"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>3",
+      "domain": "clapnq",
+      "curr_query": "who was the arch rival to this series?",
+      "rewritten_query": "who was the arch rival to the office?",
+      "missing_terms_in_prev_D": [
+        "announced",
+        "close",
+        "former",
+        "life",
+        "night",
+        "possible",
+        "rock",
+        "video"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>4",
+      "domain": "clapnq",
+      "curr_query": "why 46% drop all the sudden?  who are audiences?",
+      "rewritten_query": "why did there happen a 46% drop in viewership from season 8 to season 9 of The Office and who made up the audience?",
+      "missing_terms_in_prev_D": [
+        "although",
+        "american",
+        "terms"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>7",
+      "domain": "clapnq",
+      "curr_query": "no, I meant which TV series was the best in history?",
+      "rewritten_query": "which TV series was considered the best in history?",
+      "missing_terms_in_prev_D": [
+        "character",
+        "employees",
+        "night"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>8",
+      "domain": "clapnq",
+      "curr_query": "So what is the next after The Office?",
+      "rewritten_query": "What comes after The Office?",
+      "missing_terms_in_prev_D": [
+        "full",
+        "list",
+        "seasons"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>9",
+      "domain": "clapnq",
+      "curr_query": "streaming services?",
+      "rewritten_query": "best TV series on streaming services",
+      "missing_terms_in_prev_D": [
+        "control",
+        "food",
+        "fourth",
+        "john",
+        "later",
+        "right",
+        "since",
+        "video"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "29e3ec96a6e8916a0326ebcdab78abae<::>3",
+      "domain": "clapnq",
+      "curr_query": "opposition leader for the movement",
+      "rewritten_query": "opposition leader of the Quit India Movement",
+      "missing_terms_in_prev_D": [
+        "bombay",
+        "call",
+        "came",
+        "committee",
+        "conducted",
+        "cripps",
+        "demanding",
+        "failed",
+        "gandhi",
+        "japanese"
+      ],
+      "missing_entities_in_prev_D": [
+        "bombay",
+        "british",
+        "british rule",
+        "gandhi",
+        "india august movement",
+        "india congress committee"
+      ]
+    },
+    {
+      "task_id": "29e3ec96a6e8916a0326ebcdab78abae<::>6",
+      "domain": "clapnq",
+      "curr_query": "That is too bad.  Although the movement was non-violent, some ended up in violence, right?",
+      "rewritten_query": "The movement launched by Mahatma Gandhi in 1942 was non-violent, but some participants ended up engaging in violence, right?",
+      "missing_terms_in_prev_D": [
+        "arrest",
+        "called",
+        "cause",
+        "despite",
+        "enough",
+        "keeping",
+        "later",
+        "leadership",
+        "party",
+        "until"
+      ],
+      "missing_entities_in_prev_D": [
+        "despite",
+        "gandhi"
+      ]
+    }
+  ]
+}

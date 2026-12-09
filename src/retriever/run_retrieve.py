@@ -39,6 +39,7 @@ from src.io_utils import read_jsonl, write_jsonl
 from src.retriever.base import BaseRetriever
 from src.retriever.bm25_retriever import BM25Retriever
 from src.retriever.dense_faiss_retriever import DenseFaissRetriever
+from src.retriever.reranker import CrossEncoderReranker
 from src.schemas import RetrievedRecord, normalize_query_record
 
 
@@ -123,6 +124,28 @@ def main() -> None:
     )
     parser.add_argument("--queries", default=None, help="Input queries_*.jsonl path.")
     parser.add_argument("--top-k", type=int, default=5, help="Number of passages to retrieve per query.")
+    parser.add_argument(
+        "--reranker-model",
+        default=None,
+        help="Optional HuggingFace Cross-Encoder reranker (e.g. BAAI/bge-reranker-v2-m3).",
+    )
+    parser.add_argument(
+        "--coarse-top-k",
+        type=int,
+        default=30,
+        help="Number of coarse candidates fed into the reranker when --reranker-model is set.",
+    )
+    parser.add_argument(
+        "--rerank-batch-size",
+        type=int,
+        default=32,
+        help="Batch size for Cross-Encoder reranking.",
+    )
+    parser.add_argument(
+        "--reranker-device",
+        default=None,
+        help="Torch device for reranker (defaults to --device or auto).",
+    )
     parser.add_argument("--output", default=None, help="Output retrieved_*.jsonl path.")
     parser.add_argument(
         "--retriever-label",
@@ -166,11 +189,25 @@ def main() -> None:
         parser.error("--queries and --output are required unless --build-index-only is set.")
 
     raw_queries = [normalize_query_record(r) for r in read_jsonl(args.queries)]
-    label = args.retriever_label or (
+    reranker: Optional[CrossEncoderReranker] = None
+    if args.reranker_model:
+        reranker = CrossEncoderReranker(
+            model_name=args.reranker_model,
+            device=args.reranker_device or args.device,
+            batch_size=args.rerank_batch_size,
+        )
+
+    base_label = (
         f"bm25_top{args.top_k}"
         if args.retriever == "bm25"
         else f"{args.model_name.split('/')[-1]}_top{args.top_k}"
     )
+    if reranker is not None:
+        rerank_tag = args.reranker_model.rstrip("/").split("/")[-1]
+        base_label = f"{base_label}_rerank_{rerank_tag}"
+    label = args.retriever_label or base_label
+
+    fetch_k = max(args.coarse_top_k, args.top_k) if reranker is not None else args.top_k
 
     retrieved_by_tid: Dict[str, Dict[str, Any]] = {}
 
@@ -186,7 +223,9 @@ def main() -> None:
         )
         for qrec in tqdm(raw_queries, desc=f"Retrieve[{label}]"):
             t0 = time.perf_counter()
-            passages = retriever.retrieve(qrec["query"], top_k=args.top_k)
+            passages = retriever.retrieve(qrec["query"], top_k=fetch_k)
+            if reranker is not None:
+                passages = reranker.rerank(qrec["query"], passages, top_k=args.top_k)
             latency_ms = (time.perf_counter() - t0) * 1000.0
             retrieved_by_tid[qrec["task_id"]] = RetrievedRecord(
                 task_id=qrec["task_id"],
@@ -218,7 +257,9 @@ def main() -> None:
             )
             for qrec in tqdm(dom_queries, desc=f"Retrieve[{label}|{dom}]"):
                 t0 = time.perf_counter()
-                passages = retriever.retrieve(qrec["query"], top_k=args.top_k)
+                passages = retriever.retrieve(qrec["query"], top_k=fetch_k)
+                if reranker is not None:
+                    passages = reranker.rerank(qrec["query"], passages, top_k=args.top_k)
                 latency_ms = (time.perf_counter() - t0) * 1000.0
                 retrieved_by_tid[qrec["task_id"]] = RetrievedRecord(
                     task_id=qrec["task_id"],

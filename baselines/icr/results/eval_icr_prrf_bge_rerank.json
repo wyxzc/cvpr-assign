@@ -1,0 +1,698 @@
+{
+  "run_name": "icr_prrf_bge_rerank",
+  "inputs": {
+    "conversations": "data/processed/all/conversations.jsonl",
+    "retrieved": "baselines/icr/results/retrieved_icr_prrf_bge_rerank_top5.jsonl",
+    "answers": null,
+    "use_judge": false
+  },
+  "overall": {
+    "num_tasks": 842,
+    "retrieval": {
+      "num_qrel_tasks": 777,
+      "recall@1": 0.1819,
+      "hit@1": 0.4093,
+      "mrr@1": 0.4093,
+      "ndcg@1": 0.4093,
+      "recall@3": 0.3583,
+      "hit@3": 0.5907,
+      "mrr@3": 0.4897,
+      "ndcg@3": 0.3805,
+      "recall@5": 0.4473,
+      "hit@5": 0.6602,
+      "mrr@5": 0.5051,
+      "ndcg@5": 0.413
+    },
+    "doc_retrieval": {
+      "num_qrel_tasks": 777,
+      "doc_recall@1": 0.2605,
+      "doc_mrr@1": 0.4698,
+      "doc_ndcg@1": 0.4698,
+      "doc_recall@3": 0.4422,
+      "doc_mrr@3": 0.5504,
+      "doc_ndcg@3": 0.453,
+      "doc_recall@5": 0.515,
+      "doc_mrr@5": 0.564,
+      "doc_ndcg@5": 0.4806
+    },
+    "efficiency": {
+      "query_latency_ms": {
+        "mean": 1774.735,
+        "p50": 1595.39,
+        "p95": 3697.583
+      },
+      "retrieval_latency_ms": {
+        "mean": 165.572,
+        "p50": 149.615,
+        "p95": 240.331
+      },
+      "generation_latency_ms": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "total_latency_ms": {
+        "mean": 1940.308,
+        "p50": 1750.49,
+        "p95": 3926.699
+      },
+      "prompt_tokens": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "completion_tokens": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "total_tokens": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      }
+    }
+  },
+  "by_domain": {
+    "clapnq": {
+      "num_tasks": 224,
+      "retrieval": {
+        "num_qrel_tasks": 208,
+        "recall@1": 0.2163,
+        "hit@1": 0.5337,
+        "mrr@1": 0.5337,
+        "ndcg@1": 0.5337,
+        "recall@3": 0.4299,
+        "hit@3": 0.7163,
+        "mrr@3": 0.6138,
+        "ndcg@3": 0.4711,
+        "recall@5": 0.544,
+        "hit@5": 0.7788,
+        "mrr@5": 0.6284,
+        "ndcg@5": 0.5092
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 208,
+        "doc_recall@1": 0.2164,
+        "doc_mrr@1": 0.5337,
+        "doc_ndcg@1": 0.5337,
+        "doc_recall@3": 0.43,
+        "doc_mrr@3": 0.6138,
+        "doc_ndcg@3": 0.4711,
+        "doc_recall@5": 0.5442,
+        "doc_mrr@5": 0.6284,
+        "doc_ndcg@5": 0.5094
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 1720.693,
+          "p50": 1519.8,
+          "p95": 3500.9
+        },
+        "retrieval_latency_ms": {
+          "mean": 201.433,
+          "p50": 174.297,
+          "p95": 301.29
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 1922.126,
+          "p50": 1685.125,
+          "p95": 3794.805
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "cloud": {
+      "num_tasks": 205,
+      "retrieval": {
+        "num_qrel_tasks": 188,
+        "recall@1": 0.167,
+        "hit@1": 0.3511,
+        "mrr@1": 0.3511,
+        "ndcg@1": 0.3511,
+        "recall@3": 0.3127,
+        "hit@3": 0.5053,
+        "mrr@3": 0.4211,
+        "ndcg@3": 0.3275,
+        "recall@5": 0.3847,
+        "hit@5": 0.5745,
+        "mrr@5": 0.436,
+        "ndcg@5": 0.3561
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 188,
+        "doc_recall@1": 0.2561,
+        "doc_mrr@1": 0.4468,
+        "doc_ndcg@1": 0.4468,
+        "doc_recall@3": 0.4408,
+        "doc_mrr@3": 0.5239,
+        "doc_ndcg@3": 0.4371,
+        "doc_recall@5": 0.4892,
+        "doc_mrr@5": 0.5338,
+        "doc_ndcg@5": 0.4565
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 1822.778,
+          "p50": 1606.87,
+          "p95": 3527.886
+        },
+        "retrieval_latency_ms": {
+          "mean": 158.216,
+          "p50": 150.127,
+          "p95": 191.478
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 1980.994,
+          "p50": 1769.306,
+          "p95": 3747.093
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "fiqa": {
+      "num_tasks": 199,
+      "retrieval": {
+        "num_qrel_tasks": 180,
+        "recall@1": 0.1343,
+        "hit@1": 0.3,
+        "mrr@1": 0.3,
+        "ndcg@1": 0.3,
+        "recall@3": 0.2695,
+        "hit@3": 0.5167,
+        "mrr@3": 0.3954,
+        "ndcg@3": 0.2856,
+        "recall@5": 0.3415,
+        "hit@5": 0.5944,
+        "mrr@5": 0.4126,
+        "ndcg@5": 0.3142
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 180,
+        "doc_recall@1": 0.1347,
+        "doc_mrr@1": 0.3,
+        "doc_ndcg@1": 0.3,
+        "doc_recall@3": 0.2802,
+        "doc_mrr@3": 0.3981,
+        "doc_ndcg@3": 0.2921,
+        "doc_recall@5": 0.3534,
+        "doc_mrr@5": 0.4143,
+        "doc_ndcg@5": 0.3217
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 1770.746,
+          "p50": 1636.77,
+          "p95": 3779.327
+        },
+        "retrieval_latency_ms": {
+          "mean": 146.206,
+          "p50": 139.776,
+          "p95": 181.233
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 1916.952,
+          "p50": 1772.342,
+          "p95": 3983.048
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "govt": {
+      "num_tasks": 214,
+      "retrieval": {
+        "num_qrel_tasks": 201,
+        "recall@1": 0.2029,
+        "hit@1": 0.4328,
+        "mrr@1": 0.4328,
+        "ndcg@1": 0.4328,
+        "recall@3": 0.4065,
+        "hit@3": 0.607,
+        "mrr@3": 0.51,
+        "ndcg@3": 0.4215,
+        "recall@5": 0.5006,
+        "hit@5": 0.6766,
+        "mrr@5": 0.5249,
+        "ndcg@5": 0.4552
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 201,
+        "doc_recall@1": 0.423,
+        "doc_mrr@1": 0.5771,
+        "doc_ndcg@1": 0.5771,
+        "doc_recall@3": 0.6011,
+        "doc_mrr@3": 0.6459,
+        "doc_ndcg@3": 0.5933,
+        "doc_recall@5": 0.6538,
+        "doc_mrr@5": 0.6599,
+        "doc_ndcg@5": 0.6155
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 1788.991,
+          "p50": 1606.04,
+          "p95": 3720.487
+        },
+        "retrieval_latency_ms": {
+          "mean": 153.091,
+          "p50": 144.857,
+          "p95": 187.403
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 1942.082,
+          "p50": 1741.681,
+          "p95": 3908.645
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    }
+  },
+  "by_turn_depth": {
+    "multi_turn_2plus": {
+      "num_tasks": 732,
+      "retrieval": {
+        "num_qrel_tasks": 675,
+        "recall@1": 0.1643,
+        "hit@1": 0.3822,
+        "mrr@1": 0.3822,
+        "ndcg@1": 0.3822,
+        "recall@3": 0.3291,
+        "hit@3": 0.5674,
+        "mrr@3": 0.464,
+        "ndcg@3": 0.353,
+        "recall@5": 0.4158,
+        "hit@5": 0.6326,
+        "mrr@5": 0.4785,
+        "ndcg@5": 0.3837
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 675,
+        "doc_recall@1": 0.2448,
+        "doc_mrr@1": 0.4459,
+        "doc_ndcg@1": 0.4459,
+        "doc_recall@3": 0.414,
+        "doc_mrr@3": 0.5259,
+        "doc_ndcg@3": 0.4266,
+        "doc_recall@5": 0.4852,
+        "doc_mrr@5": 0.5396,
+        "doc_ndcg@5": 0.4529
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 2041.431,
+          "p50": 1722.575,
+          "p95": 3814.728
+        },
+        "retrieval_latency_ms": {
+          "mean": 164.882,
+          "p50": 152.543,
+          "p95": 246.58
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 2206.313,
+          "p50": 1877.561,
+          "p95": 4029.477
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "turn_1": {
+      "num_tasks": 110,
+      "retrieval": {
+        "num_qrel_tasks": 102,
+        "recall@1": 0.2985,
+        "hit@1": 0.5882,
+        "mrr@1": 0.5882,
+        "ndcg@1": 0.5882,
+        "recall@3": 0.5513,
+        "hit@3": 0.7451,
+        "mrr@3": 0.6601,
+        "ndcg@3": 0.563,
+        "recall@5": 0.6562,
+        "hit@5": 0.8431,
+        "mrr@5": 0.6812,
+        "ndcg@5": 0.6067
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 102,
+        "doc_recall@1": 0.3644,
+        "doc_mrr@1": 0.6275,
+        "doc_ndcg@1": 0.6275,
+        "doc_recall@3": 0.6283,
+        "doc_mrr@3": 0.7124,
+        "doc_ndcg@3": 0.628,
+        "doc_recall@5": 0.7124,
+        "doc_mrr@5": 0.7257,
+        "doc_ndcg@5": 0.6635
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "retrieval_latency_ms": {
+          "mean": 170.162,
+          "p50": 143.385,
+          "p95": 179.308
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 170.162,
+          "p50": 143.385,
+          "p95": 179.308
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    }
+  },
+  "by_answerability": {
+    "ANSWERABLE": {
+      "num_tasks": 709,
+      "retrieval": {
+        "num_qrel_tasks": 709,
+        "recall@1": 0.181,
+        "hit@1": 0.4147,
+        "mrr@1": 0.4147,
+        "ndcg@1": 0.4147,
+        "recall@3": 0.3569,
+        "hit@3": 0.598,
+        "mrr@3": 0.496,
+        "ndcg@3": 0.3815,
+        "recall@5": 0.4443,
+        "hit@5": 0.6643,
+        "mrr@5": 0.5106,
+        "ndcg@5": 0.4131
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 709,
+        "doc_recall@1": 0.2612,
+        "doc_mrr@1": 0.481,
+        "doc_ndcg@1": 0.481,
+        "doc_recall@3": 0.446,
+        "doc_mrr@3": 0.5621,
+        "doc_ndcg@3": 0.4593,
+        "doc_recall@5": 0.5151,
+        "doc_mrr@5": 0.5744,
+        "doc_ndcg@5": 0.4851
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 1786.847,
+          "p50": 1606.87,
+          "p95": 3765.758
+        },
+        "retrieval_latency_ms": {
+          "mean": 162.856,
+          "p50": 149.185,
+          "p95": 238.348
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 1949.703,
+          "p50": 1760.806,
+          "p95": 3966.488
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "CONVERSATIONAL": {
+      "num_tasks": 10,
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 995.101,
+          "p50": 764.185,
+          "p95": 2551.271
+        },
+        "retrieval_latency_ms": {
+          "mean": 133.469,
+          "p50": 136.863,
+          "p95": 157.026
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 1128.57,
+          "p50": 908.225,
+          "p95": 2702.721
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "PARTIAL": {
+      "num_tasks": 68,
+      "retrieval": {
+        "num_qrel_tasks": 68,
+        "recall@1": 0.1908,
+        "hit@1": 0.3529,
+        "mrr@1": 0.3529,
+        "ndcg@1": 0.3529,
+        "recall@3": 0.3731,
+        "hit@3": 0.5147,
+        "mrr@3": 0.424,
+        "ndcg@3": 0.3709,
+        "recall@5": 0.4785,
+        "hit@5": 0.6176,
+        "mrr@5": 0.4475,
+        "ndcg@5": 0.4122
+      },
+      "doc_retrieval": {
+        "num_qrel_tasks": 68,
+        "doc_recall@1": 0.2533,
+        "doc_mrr@1": 0.3529,
+        "doc_ndcg@1": 0.3529,
+        "doc_recall@3": 0.4025,
+        "doc_mrr@3": 0.4289,
+        "doc_ndcg@3": 0.388,
+        "doc_recall@5": 0.514,
+        "doc_mrr@5": 0.4561,
+        "doc_ndcg@5": 0.4336
+      },
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 1707.311,
+          "p50": 1489.22,
+          "p95": 3545.021
+        },
+        "retrieval_latency_ms": {
+          "mean": 201.178,
+          "p50": 151.942,
+          "p95": 261.469
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 1908.489,
+          "p50": 1663.811,
+          "p95": 3724.716
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "UNANSWERABLE": {
+      "num_tasks": 55,
+      "efficiency": {
+        "query_latency_ms": {
+          "mean": 1843.714,
+          "p50": 1848.98,
+          "p95": 3371.022
+        },
+        "retrieval_latency_ms": {
+          "mean": 162.4,
+          "p50": 162.838,
+          "p95": 202.736
+        },
+        "generation_latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_latency_ms": {
+          "mean": 2006.114,
+          "p50": 2029.852,
+          "p95": 3540.992
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "total_tokens": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    }
+  }
+}

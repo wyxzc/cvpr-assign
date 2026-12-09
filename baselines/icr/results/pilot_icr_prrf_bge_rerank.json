@@ -1,0 +1,418 @@
+{
+  "total_multi_turn_with_qrels": 675,
+  "stagnation": {
+    "strict_passage_shift_turns": 497,
+    "strict_passage_stale_in_top1_rate": 0.1107,
+    "strict_passage_stale_in_top3_rate": 0.2133,
+    "strict_passage_stale_in_top5_rate": 0.2958,
+    "strict_passage_stale_top1_miss_rate": 0.1107,
+    "new_info_passage_turns": 655,
+    "new_info_stale_in_top1_rate": 0.1023,
+    "new_info_stale_in_top3_rate": 0.2275,
+    "new_info_stale_in_top5_rate": 0.3145,
+    "strict_doc_shift_turns": 454,
+    "strict_doc_stale_in_top1_rate": 0.1189,
+    "strict_doc_stale_in_top3_rate": 0.2269,
+    "strict_doc_stale_in_top5_rate": 0.315,
+    "strict_doc_prev_gold_in_top3_rate": 0.1916
+  },
+  "corpus_anchor_gap": {
+    "failed_top1_turns": 417,
+    "failed_top1_anchor_gap_rate_ge2_terms": 0.9832,
+    "failed_top1_entity_gap_rate_ge1_entity": 0.7074,
+    "failed_top5_turns": 248,
+    "failed_top5_anchor_gap_rate_ge2_terms": 0.996,
+    "failed_top5_entity_gap_rate_ge1_entity": 0.6855
+  },
+  "by_domain": {
+    "clapnq": {
+      "multi_turn_qrels": 180,
+      "strict_passage_shift": 132,
+      "strict_passage_stale_top3": 35,
+      "strict_doc_shift": 132,
+      "strict_doc_stale_top3": 35,
+      "failed_top1": 89,
+      "failed_top1_anchor_gap": 83,
+      "failed_top5": 44,
+      "failed_top5_anchor_gap": 43,
+      "strict_passage_stale_top3_rate": 0.2652,
+      "strict_doc_stale_top3_rate": 0.2652,
+      "failed_top1_anchor_gap_rate": 0.9326,
+      "failed_top5_anchor_gap_rate": 0.9773
+    },
+    "cloud": {
+      "multi_turn_qrels": 163,
+      "strict_passage_shift": 128,
+      "strict_passage_stale_top3": 24,
+      "strict_doc_shift": 110,
+      "strict_doc_stale_top3": 28,
+      "failed_top1": 109,
+      "failed_top1_anchor_gap": 109,
+      "failed_top5": 73,
+      "failed_top5_anchor_gap": 73,
+      "strict_passage_stale_top3_rate": 0.1875,
+      "strict_doc_stale_top3_rate": 0.2545,
+      "failed_top1_anchor_gap_rate": 1.0,
+      "failed_top5_anchor_gap_rate": 1.0
+    },
+    "fiqa": {
+      "multi_turn_qrels": 156,
+      "strict_passage_shift": 122,
+      "strict_passage_stale_top3": 14,
+      "strict_doc_shift": 121,
+      "strict_doc_stale_top3": 14,
+      "failed_top1": 115,
+      "failed_top1_anchor_gap": 114,
+      "failed_top5": 69,
+      "failed_top5_anchor_gap": 69,
+      "strict_passage_stale_top3_rate": 0.1148,
+      "strict_doc_stale_top3_rate": 0.1157,
+      "failed_top1_anchor_gap_rate": 0.9913,
+      "failed_top5_anchor_gap_rate": 1.0
+    },
+    "govt": {
+      "multi_turn_qrels": 176,
+      "strict_passage_shift": 115,
+      "strict_passage_stale_top3": 33,
+      "strict_doc_shift": 91,
+      "strict_doc_stale_top3": 26,
+      "failed_top1": 104,
+      "failed_top1_anchor_gap": 104,
+      "failed_top5": 62,
+      "failed_top5_anchor_gap": 62,
+      "strict_passage_stale_top3_rate": 0.287,
+      "strict_doc_stale_top3_rate": 0.2857,
+      "failed_top1_anchor_gap_rate": 1.0,
+      "failed_top5_anchor_gap_rate": 1.0
+    }
+  },
+  "by_multi_turn_type": {
+    "Follow-up": {
+      "total": 574,
+      "strict_passage_shift": 442,
+      "stale_in_top3": 90,
+      "hit5_miss": 205
+    },
+    "Clarification": {
+      "total": 101,
+      "strict_passage_shift": 55,
+      "stale_in_top3": 16,
+      "hit5_miss": 43
+    }
+  },
+  "examples_stagnation": [
+    {
+      "task_id": "0208bf26ec357a803445290fa88a2e9e<::>6",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Clarification"
+      ],
+      "prev_query": "I'm told guinea pigs are raised for human consumption. Is that true?",
+      "curr_query": "human guinea pig",
+      "rewritten_query": "Are guinea pigs raised for human consumption?",
+      "stale_overlap_top3": [
+        "850931827_41868-43354-0-1485",
+        "850931827_45056-45809-0-753",
+        "850931827_6950-8562-0-1612"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>5",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Clarification"
+      ],
+      "prev_query": "As Winter and summer are tough seasons with snow and hurricane, tornadoes, what can you tell me about spring and fall?",
+      "curr_query": "Appalachian Mountains",
+      "rewritten_query": "What is the climate and geography of the Appalachian Mountains in North Carolina?",
+      "stale_overlap_top3": [
+        "803493063_13922-14199-0-277"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>7",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "What could you tell me overall about North Carollina like its economy ?",
+      "curr_query": "Speaking of North Carolina, its weather, economy, what can you tell me about its participation in the American Revolution.",
+      "rewritten_query": "Speaking of North Carolina, its weather, economy, what can you tell me about its role in the American Revolution?",
+      "stale_overlap_top3": [
+        "842960242_48225-49705-0-1480"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "who was the arch rival to this series?",
+      "curr_query": "why 46% drop all the sudden?  who are audiences?",
+      "rewritten_query": "Why was there a 46% drop in viewership for The Office season 9 premiere?",
+      "stale_overlap_top3": [
+        "823926781_644-1391-0-747"
+      ]
+    },
+    {
+      "task_id": "33431330abb38298cc79b96b2f4fde2a<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Clarification"
+      ],
+      "prev_query": "When was reorganized?",
+      "curr_query": "Why it fall?",
+      "rewritten_query": "What were the main reasons for the fall of the Byzantine Empire?",
+      "stale_overlap_top3": [
+        "804622010_2184-3139-0-924"
+      ]
+    },
+    {
+      "task_id": "33431330abb38298cc79b96b2f4fde2a<::>5",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "Why it fall?",
+      "curr_query": "When was it found?",
+      "rewritten_query": "When was the city of Byzantium found?",
+      "stale_overlap_top3": [
+        "804622010_2184-3139-0-924"
+      ]
+    },
+    {
+      "task_id": "41a4006bfa6841516188c1695ebaf16c<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "How many people died trying to cross the Berlin Wall?",
+      "curr_query": "How did people try to escape?",
+      "rewritten_query": "What methods did people use to escape from East Germany through the Berlin Wall?",
+      "stale_overlap_top3": [
+        "843537822_5747-6315-0-568"
+      ]
+    },
+    {
+      "task_id": "6528deeee4180c1b2b770a2929482e82<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "what does indian agriculture produce include?",
+      "curr_query": "do you think indian people working in agriculture industry make money",
+      "rewritten_query": "What is the average income of people working in the agricultural sector in India?",
+      "stale_overlap_top3": [
+        "857081732_43737-45121-0-1384"
+      ]
+    },
+    {
+      "task_id": "694e275f1a01ad0e8ac448ad809f7930<::>7",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Clarification"
+      ],
+      "prev_query": "I can see that play any sport soccer any other needs some talend and a lot practices and some body, but is there any special diet become a good player?",
+      "curr_query": "Are you saying that eat meat is not good  for those play sports?",
+      "rewritten_query": "Are you asking whether eating meat is not good for athletes in general or specifically for those who play soccer and other sports mentioned in the previous conversation?",
+      "stale_overlap_top3": [
+        "856894719_29069-29606-0-537"
+      ]
+    },
+    {
+      "task_id": "694e275f1a01ad0e8ac448ad809f7930<::>8",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "Are you saying that eat meat is not good  for those play sports?",
+      "curr_query": "You are right, a good diet is important for any person that wish to play any sport.",
+      "rewritten_query": "Are you referring to the importance of a good diet for sports performance in general?",
+      "stale_overlap_top3": [
+        "856894719_24908-25260-0-352"
+      ]
+    }
+  ],
+  "examples_anchor_gap": [
+    {
+      "task_id": "0208bf26ec357a803445290fa88a2e9e<::>6",
+      "domain": "clapnq",
+      "curr_query": "human guinea pig",
+      "rewritten_query": "Are guinea pigs raised for human consumption?",
+      "missing_terms_in_prev_D": [
+        "because",
+        "coat",
+        "color",
+        "common",
+        "domestic",
+        "english",
+        "especially",
+        "less",
+        "modern",
+        "national"
+      ],
+      "missing_entities_in_prev_D": [
+        "since",
+        "united states"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>7",
+      "domain": "clapnq",
+      "curr_query": "Speaking of North Carolina, its weather, economy, what can you tell me about its participation in the American Revolution.",
+      "rewritten_query": "Speaking of North Carolina, its weather, economy, what can you tell me about its role in the American Revolution?",
+      "missing_terms_in_prev_D": [
+        "across",
+        "became",
+        "following",
+        "force",
+        "local",
+        "remained"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>9",
+      "domain": "clapnq",
+      "curr_query": "I see. What a terrible war !",
+      "rewritten_query": "Which war is referred to as \"a terrible war\" in the context of North Carolina's history?",
+      "missing_terms_in_prev_D": [
+        "approximately",
+        "government",
+        "left",
+        "military",
+        "mills",
+        "railroads",
+        "raised",
+        "slaves",
+        "southern"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>3",
+      "domain": "clapnq",
+      "curr_query": "who was the arch rival to this series?",
+      "rewritten_query": "Who was the arch rival to The Office in terms of television shows?",
+      "missing_terms_in_prev_D": [
+        "aired",
+        "announced",
+        "comedy",
+        "company",
+        "interest",
+        "night",
+        "played"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>7",
+      "domain": "clapnq",
+      "curr_query": "no, I meant which TV series was the best in history?",
+      "rewritten_query": "Which TV series is considered the best in history based on critical acclaim, awards, and viewership?",
+      "missing_terms_in_prev_D": [
+        "character",
+        "chris",
+        "night",
+        "played",
+        "writer"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>8",
+      "domain": "clapnq",
+      "curr_query": "So what is the next after The Office?",
+      "rewritten_query": "What TV series came after \"The Office\" on NBC?",
+      "missing_terms_in_prev_D": [
+        "american",
+        "created",
+        "list",
+        "premiered",
+        "seasons"
+      ],
+      "missing_entities_in_prev_D": [
+        "american"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>9",
+      "domain": "clapnq",
+      "curr_query": "streaming services?",
+      "rewritten_query": "Which streaming services offer The Office, A.P. Bio, This Is Us, The Brave, Joey, and Modern Family?",
+      "missing_terms_in_prev_D": [
+        "addition",
+        "fourth",
+        "game",
+        "right",
+        "share",
+        "since",
+        "third"
+      ],
+      "missing_entities_in_prev_D": [
+        "abc",
+        "cbs",
+        "hbo"
+      ]
+    },
+    {
+      "task_id": "29e3ec96a6e8916a0326ebcdab78abae<::>6",
+      "domain": "clapnq",
+      "curr_query": "That is too bad.  Although the movement was non-violent, some ended up in violence, right?",
+      "rewritten_query": "That is too bad.  Although the movement was non-violent, some ended up in violence, right?",
+      "missing_terms_in_prev_D": [
+        "called",
+        "cause",
+        "direct",
+        "enough",
+        "keeping",
+        "large",
+        "leaders",
+        "party",
+        "restore"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "29e3ec96a6e8916a0326ebcdab78abae<::>8",
+      "domain": "clapnq",
+      "curr_query": "when was the time Indian economy blossomed after independence?",
+      "rewritten_query": "When did the Indian economy experience significant growth after independence?",
+      "missing_terms_in_prev_D": [
+        "established",
+        "following",
+        "held",
+        "moved",
+        "newly",
+        "rule",
+        "service",
+        "since",
+        "states"
+      ],
+      "missing_entities_in_prev_D": [
+        "since"
+      ]
+    },
+    {
+      "task_id": "33431330abb38298cc79b96b2f4fde2a<::>4",
+      "domain": "clapnq",
+      "curr_query": "Why it fall?",
+      "rewritten_query": "What were the main reasons for the fall of the Byzantine Empire?",
+      "missing_terms_in_prev_D": [
+        "attacks",
+        "control",
+        "fell",
+        "finally",
+        "mercenaries",
+        "rather",
+        "remained",
+        "western"
+      ],
+      "missing_entities_in_prev_D": [
+        "eastern roman empire",
+        "roman"
+      ]
+    }
+  ]
+}

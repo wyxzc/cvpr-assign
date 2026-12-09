@@ -1,0 +1,427 @@
+{
+  "total_multi_turn_with_qrels": 675,
+  "stagnation": {
+    "strict_passage_shift_turns": 497,
+    "strict_passage_stale_in_top1_rate": 0.1187,
+    "strict_passage_stale_in_top3_rate": 0.2254,
+    "strict_passage_stale_in_top5_rate": 0.2877,
+    "strict_passage_stale_top1_miss_rate": 0.1187,
+    "new_info_passage_turns": 655,
+    "new_info_stale_in_top1_rate": 0.1191,
+    "new_info_stale_in_top3_rate": 0.2534,
+    "new_info_stale_in_top5_rate": 0.3206,
+    "strict_doc_shift_turns": 454,
+    "strict_doc_stale_in_top1_rate": 0.1233,
+    "strict_doc_stale_in_top3_rate": 0.2489,
+    "strict_doc_stale_in_top5_rate": 0.3216,
+    "strict_doc_prev_gold_in_top3_rate": 0.1806
+  },
+  "corpus_anchor_gap": {
+    "failed_top1_turns": 376,
+    "failed_top1_anchor_gap_rate_ge2_terms": 0.984,
+    "failed_top1_entity_gap_rate_ge1_entity": 0.7473,
+    "failed_top5_turns": 189,
+    "failed_top5_anchor_gap_rate_ge2_terms": 1.0,
+    "failed_top5_entity_gap_rate_ge1_entity": 0.7249
+  },
+  "by_domain": {
+    "clapnq": {
+      "multi_turn_qrels": 180,
+      "strict_passage_shift": 132,
+      "strict_passage_stale_top3": 38,
+      "strict_doc_shift": 132,
+      "strict_doc_stale_top3": 38,
+      "failed_top1": 86,
+      "failed_top1_anchor_gap": 81,
+      "failed_top5": 33,
+      "failed_top5_anchor_gap": 33,
+      "strict_passage_stale_top3_rate": 0.2879,
+      "strict_doc_stale_top3_rate": 0.2879,
+      "failed_top1_anchor_gap_rate": 0.9419,
+      "failed_top5_anchor_gap_rate": 1.0
+    },
+    "cloud": {
+      "multi_turn_qrels": 163,
+      "strict_passage_shift": 128,
+      "strict_passage_stale_top3": 23,
+      "strict_doc_shift": 110,
+      "strict_doc_stale_top3": 32,
+      "failed_top1": 93,
+      "failed_top1_anchor_gap": 92,
+      "failed_top5": 52,
+      "failed_top5_anchor_gap": 52,
+      "strict_passage_stale_top3_rate": 0.1797,
+      "strict_doc_stale_top3_rate": 0.2909,
+      "failed_top1_anchor_gap_rate": 0.9892,
+      "failed_top5_anchor_gap_rate": 1.0
+    },
+    "fiqa": {
+      "multi_turn_qrels": 156,
+      "strict_passage_shift": 122,
+      "strict_passage_stale_top3": 23,
+      "strict_doc_shift": 121,
+      "strict_doc_stale_top3": 22,
+      "failed_top1": 103,
+      "failed_top1_anchor_gap": 103,
+      "failed_top5": 55,
+      "failed_top5_anchor_gap": 55,
+      "strict_passage_stale_top3_rate": 0.1885,
+      "strict_doc_stale_top3_rate": 0.1818,
+      "failed_top1_anchor_gap_rate": 1.0,
+      "failed_top5_anchor_gap_rate": 1.0
+    },
+    "govt": {
+      "multi_turn_qrels": 176,
+      "strict_passage_shift": 115,
+      "strict_passage_stale_top3": 28,
+      "strict_doc_shift": 91,
+      "strict_doc_stale_top3": 21,
+      "failed_top1": 94,
+      "failed_top1_anchor_gap": 94,
+      "failed_top5": 49,
+      "failed_top5_anchor_gap": 49,
+      "strict_passage_stale_top3_rate": 0.2435,
+      "strict_doc_stale_top3_rate": 0.2308,
+      "failed_top1_anchor_gap_rate": 1.0,
+      "failed_top5_anchor_gap_rate": 1.0
+    }
+  },
+  "by_multi_turn_type": {
+    "Follow-up": {
+      "total": 574,
+      "strict_passage_shift": 442,
+      "stale_in_top3": 100,
+      "hit5_miss": 155
+    },
+    "Clarification": {
+      "total": 101,
+      "strict_passage_shift": 55,
+      "stale_in_top3": 12,
+      "hit5_miss": 34
+    }
+  },
+  "examples_stagnation": [
+    {
+      "task_id": "0208bf26ec357a803445290fa88a2e9e<::>6",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Clarification"
+      ],
+      "prev_query": "I'm told guinea pigs are raised for human consumption. Is that true?",
+      "curr_query": "human guinea pig",
+      "rewritten_query": "Are guinea pigs raised for human consumption?",
+      "stale_overlap_top3": [
+        "850931827_41868-43354-0-1485",
+        "850931827_45056-45809-0-753",
+        "850931827_6950-8562-0-1612"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>8",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "Speaking of North Carolina, its weather, economy, what can you tell me about its participation in the American Revolution.",
+      "curr_query": "And about North Carolina involvement in the US Civil war.",
+      "rewritten_query": "What was North Carolina's role in the US Civil War?",
+      "stale_overlap_top3": [
+        "842960242_7881-8559-0-678"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>9",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "And about North Carolina involvement in the US Civil war.",
+      "curr_query": "I see. What a terrible war !",
+      "rewritten_query": "What was the impact of the Civil War on North Carolina?",
+      "stale_overlap_top3": [
+        "842960242_29815-30429-0-614"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>2",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "what happens to toby at the end of the office",
+      "curr_query": "any reason to end?",
+      "rewritten_query": "Why did Toby Flenderson leave The Office?",
+      "stale_overlap_top3": [
+        "822159927_1897-3439-0-1542"
+      ]
+    },
+    {
+      "task_id": "33431330abb38298cc79b96b2f4fde2a<::>5",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "Why it fall?",
+      "curr_query": "When was it found?",
+      "rewritten_query": "When was the Byzantine Empire founded?",
+      "stale_overlap_top3": [
+        "804622010_2184-3139-0-924"
+      ]
+    },
+    {
+      "task_id": "41a4006bfa6841516188c1695ebaf16c<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "How many people died trying to cross the Berlin Wall?",
+      "curr_query": "How did people try to escape?",
+      "rewritten_query": "What methods did people use to escape across the Berlin Wall?",
+      "stale_overlap_top3": [
+        "843537822_5747-6315-0-568"
+      ]
+    },
+    {
+      "task_id": "5b9edac124aea30a2256705d27226d7f<::>7",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "A horse , a horse , my kingdom for a horse !",
+      "curr_query": "Is Richard III historically accurate?",
+      "rewritten_query": "Is Shakespeare's play *Richard III* historically accurate?",
+      "stale_overlap_top3": [
+        "826096157_21055-21971-0-915"
+      ]
+    },
+    {
+      "task_id": "6528deeee4180c1b2b770a2929482e82<::>4",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "what does indian agriculture produce include?",
+      "curr_query": "do you think indian people working in agriculture industry make money",
+      "rewritten_query": "Do people working in the agriculture industry in India earn a good income?",
+      "stale_overlap_top3": [
+        "846587463_29620-30826-0-1206"
+      ]
+    },
+    {
+      "task_id": "694e275f1a01ad0e8ac448ad809f7930<::>2",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "which sport awards the oldest trophy in international sports",
+      "curr_query": "As America's Cup is the oldest trophy awarded to sailing, May I ask you what is the oldest sport invented and if  it is still been currently playing ?",
+      "rewritten_query": "What is the oldest sport in the world, and is it still played today?",
+      "stale_overlap_top3": [
+        "796369617_3120-3982-0-862"
+      ]
+    },
+    {
+      "task_id": "6a738cc02c5aa0b74319acd0e8a809dd<::>5",
+      "domain": "clapnq",
+      "multi_turn_types": [
+        "Follow-up"
+      ],
+      "prev_query": "chemo and fertility,  before puberty, still?",
+      "curr_query": "any good idea to this?",
+      "rewritten_query": "What are some strategies to preserve fertility before puberty due to chemotherapy?",
+      "stale_overlap_top3": [
+        "836413300_10980-12270-0-1290"
+      ]
+    }
+  ],
+  "examples_anchor_gap": [
+    {
+      "task_id": "0208bf26ec357a803445290fa88a2e9e<::>6",
+      "domain": "clapnq",
+      "curr_query": "human guinea pig",
+      "rewritten_query": "Are guinea pigs raised for human consumption?",
+      "missing_terms_in_prev_D": [
+        "because",
+        "domestic",
+        "especially",
+        "less",
+        "modern",
+        "national",
+        "popular",
+        "procedures",
+        "research",
+        "rodents"
+      ],
+      "missing_entities_in_prev_D": [
+        "since",
+        "united states"
+      ]
+    },
+    {
+      "task_id": "13a398b30067d58d179fa8cbc2592449<::>9",
+      "domain": "clapnq",
+      "curr_query": "I see. What a terrible war !",
+      "rewritten_query": "What was the impact of the Civil War on North Carolina?",
+      "missing_terms_in_prev_D": [
+        "appomattox",
+        "approximately",
+        "court",
+        "four",
+        "government",
+        "house",
+        "military",
+        "raised",
+        "slaves"
+      ],
+      "missing_entities_in_prev_D": [
+        "south"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>2",
+      "domain": "clapnq",
+      "curr_query": "any reason to end?",
+      "rewritten_query": "Why did Toby Flenderson leave The Office?",
+      "missing_terms_in_prev_D": [
+        "andy",
+        "angela",
+        "choose",
+        "documentary",
+        "feels",
+        "long",
+        "point",
+        "relationship",
+        "reveal",
+        "scranton"
+      ],
+      "missing_entities_in_prev_D": [
+        "andy",
+        "angela",
+        "scranton strangler"
+      ]
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>3",
+      "domain": "clapnq",
+      "curr_query": "who was the arch rival to this series?",
+      "rewritten_query": "Who was the arch rival to the TV show *The Office*?",
+      "missing_terms_in_prev_D": [
+        "announced",
+        "close",
+        "former",
+        "life",
+        "night",
+        "possible",
+        "rock",
+        "video"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>7",
+      "domain": "clapnq",
+      "curr_query": "no, I meant which TV series was the best in history?",
+      "rewritten_query": "Which TV series is considered the best in history?",
+      "missing_terms_in_prev_D": [
+        "character",
+        "night",
+        "played"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "1c0e5e78f1a16ea2eb2165b6aa31dc61<::>8",
+      "domain": "clapnq",
+      "curr_query": "So what is the next after The Office?",
+      "rewritten_query": "What TV series came after \"The Office\"?",
+      "missing_terms_in_prev_D": [
+        "full",
+        "list",
+        "seasons",
+        "second"
+      ],
+      "missing_entities_in_prev_D": []
+    },
+    {
+      "task_id": "29e3ec96a6e8916a0326ebcdab78abae<::>6",
+      "domain": "clapnq",
+      "curr_query": "That is too bad.  Although the movement was non-violent, some ended up in violence, right?",
+      "rewritten_query": "Did the Quit India Movement, led by Mahatma Gandhi, involve violence despite being a non-violent movement?",
+      "missing_terms_in_prev_D": [
+        "arrest",
+        "called",
+        "cause",
+        "direct",
+        "enough",
+        "keeping",
+        "later",
+        "leadership",
+        "party",
+        "restore"
+      ],
+      "missing_entities_in_prev_D": [
+        "despite",
+        "gandhi"
+      ]
+    },
+    {
+      "task_id": "29e3ec96a6e8916a0326ebcdab78abae<::>8",
+      "domain": "clapnq",
+      "curr_query": "when was the time Indian economy blossomed after independence?",
+      "rewritten_query": "When did the Indian economy experience significant growth after independence?",
+      "missing_terms_in_prev_D": [
+        "established",
+        "following",
+        "held",
+        "moved",
+        "newly",
+        "rule",
+        "service",
+        "since",
+        "states"
+      ],
+      "missing_entities_in_prev_D": [
+        "since"
+      ]
+    },
+    {
+      "task_id": "33431330abb38298cc79b96b2f4fde2a<::>4",
+      "domain": "clapnq",
+      "curr_query": "Why it fall?",
+      "rewritten_query": "What were the reasons for the fall of the Byzantine Empire?",
+      "missing_terms_in_prev_D": [
+        "attacks",
+        "control",
+        "finally",
+        "mercenaries",
+        "rather",
+        "remained",
+        "western"
+      ],
+      "missing_entities_in_prev_D": [
+        "roman"
+      ]
+    },
+    {
+      "task_id": "33431330abb38298cc79b96b2f4fde2a<::>5",
+      "domain": "clapnq",
+      "curr_query": "When was it found?",
+      "rewritten_query": "When was the Byzantine Empire founded?",
+      "missing_terms_in_prev_D": [
+        "april",
+        "cultural",
+        "foreign",
+        "greek",
+        "romulus",
+        "several",
+        "states",
+        "taken",
+        "territories"
+      ],
+      "missing_entities_in_prev_D": [
+        "april",
+        "greek"
+      ]
+    }
+  ]
+}

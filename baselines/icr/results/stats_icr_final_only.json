@@ -1,0 +1,35 @@
+{
+  "method": "icr_final_only",
+  "num_tasks": 842,
+  "num_multi_turn": 732,
+  "mean_iters_multi_turn": 1.28,
+  "iter_distribution": {
+    "0": 178,
+    "1": 428,
+    "2": 199,
+    "3": 37
+  },
+  "stop_reason_counts": {
+    "skipped_turn1": 110,
+    "clarifier_stop": 570,
+    "converged_rewrite": 110,
+    "max_iters": 37,
+    "duplicate_clarification": 15
+  },
+  "mean_query_latency_ms": 1774.74,
+  "mean_dense_latency_ms": 48.88,
+  "mean_dense_plus_rerank_latency_ms": 153.03,
+  "mean_prompt_tokens": 2800.8,
+  "mean_completion_tokens": 56.8,
+  "config": {
+    "max_iters": 3,
+    "temperature": 0.0,
+    "fusion": "final_only",
+    "prrf_k": 60,
+    "pool_k": 100,
+    "coarse_k": 30,
+    "top_k": 5,
+    "max_history_messages": 6,
+    "skip_turn1": true
+  }
+}
